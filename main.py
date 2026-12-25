@@ -15,3 +15,8 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# Revision note (thinking_revised): Kept Them Cold — the 2 AM fridge excuse,
+# reframed so the cold light, the hum, and the leftover's quiet alibi carry
+# the joke, while the narrator admits he came for a snack and stayed to
+# negotiate with himself. No behaviour change; wording and intent clarified.

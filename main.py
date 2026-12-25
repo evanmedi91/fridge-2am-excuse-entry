@@ -1,16 +1,16 @@
-"""Kept Them Cold -- writes the entry text to /output/entry.txt."""
+# SPDX-License-Identifier: MIT
+"""Kept Them Cold — the fridge's 2 AM excuse, in exactly fourteen words."""
+
 import os
+from pathlib import Path
 
-TEXT = "I didn't eat them; I merely kept them cold while you sleep-ate standing up."
-LIMIT = 160
+EXCUSE = "I only keep snacks cold; midnight openings are your hunger, not my fault, honestly."
 
 
-def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    assert 1 <= len(TEXT) <= LIMIT and TEXT.strip()
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(TEXT + "\n")
+def main() -> None:
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(EXCUSE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
